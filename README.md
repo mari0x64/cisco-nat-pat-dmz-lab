@@ -15,7 +15,7 @@ Instead of connecting a single PC directly to a router, I architected a **three-
 ---
 
 ## 2. Network Topology Diagram
-<img src="screenshots/Enterprise_22_Device_Topology.png" alt="Enterprise 22-Device Topology" width="700">
+<img src="Screenshots/Enterprise_22_Device_Topology.png" alt="Enterprise 22-Device Topology" width="700">
 
 ```text
    [ SALES LAN: 10.20.30.0/24 ]            [ ENGINEERING LAN: 10.20.40.0/24 ]
