@@ -269,7 +269,3 @@ While building and validating a multi-router NAT topology of this scale, here ar
 - [x] Cisco IOS DHCP server deployment with address exclusions across multiple subnets
 - [x] Simultaneous implementation of **PAT (NAT Overload)**, **1:1 Static NAT**, and **Port Forwarding (DNAT)**
 - [x] Live state verification using `show ip nat translations`, `show ip nat statistics`, and `show ip route`
-- [ ] Attach `01_Enterprise_22_Device_Topology.png`
-- [ ] Attach `02_Show_IP_NAT_Translations_Live.png`
-- [ ] Attach `03_External_PC_StaticNAT_and_PortForward_Proof.png`
-- [ ] Upload `Enterprise_NAT_PAT_22_Devices.pkt`
