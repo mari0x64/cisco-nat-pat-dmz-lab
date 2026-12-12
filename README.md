@@ -126,6 +126,11 @@ ip dhcp pool ENG_POOL
 end
 write memory
 ```
+<p align="center">
+  <img src="Screenshots/RTR-CORE-CONFIG-CLI-01.png" alt="RTR-CORE LAN Sales Interface Configuration" width="680"><br><br>
+  <img src="Screenshots/RTR-CORE-CONFIG-CLI-02.png" alt="RTR-CORE Transit Link, Default Route, and Sales DHCP Pool" width="680"><br><br>
+  <img src="Screenshots/RTR-CORE-CONFIG-CLI-03.png" alt="RTR-CORE Engineering DHCP Pool Configuration" width="680">
+</p>
 
 ### Step 2: Configuring `RTR-EDGE` (PAT + 1:1 Static NAT + Port Forwarding)
 This router serves as the perimeter NAT boundary. I marked **both** `G0/0` (transit from Core) and `G0/1` (DMZ) as `ip nat inside`, marked `G0/2` (WAN) as `ip nat outside`, added static return routes back to `10.20.30.0/24` and `10.20.40.0/24`, and deployed all three NAT rules.
@@ -176,6 +181,9 @@ ip nat inside source static tcp 10.20.50.21 80 203.0.113.2 8080
 end
 write memory
 ```
+<p align="center">
+  <img src="Screenshots/RTR-EDGE-CONFIG-CLI-01.png" alt="RTR-EDGE NAT, PAT, Static NAT, and Port Forwarding CLI Configuration" width="680">
+</p>
 
 ### Step 3: Configuring `RTR-ISP` (Public Internet Simulation)
 I intentionally kept `RTR-ISP` unaware of any `10.20.x.x` subnets and only configured the public WAN/Internet interfaces plus a `/32` route directing Contoso's dedicated Static NAT IP (`203.0.113.10`) to `RTR-EDGE`.
@@ -220,6 +228,16 @@ From `External-User-PC` (`198.51.100.50` on the public internet):
 - Browsing to `http://203.0.113.10` loaded **`DMZ-WEB-01`** via **1:1 Static NAT**.
 - Browsing to `http://203.0.113.2:8080` loaded **`DMZ-APP-01`** via **Port Forwarding (DNAT)**.
 - Running `ping 10.20.30.100` timed out as expected, proving internal workstations behind PAT are shielded from unsolicited external traffic.
+
+#### Proof of 1:1 Static NAT (`DMZ-WEB-01` via `203.0.113.10`)
+<p align="center">
+  <img src="Screenshots/DMZ-WEB-STATIC-NAT-UP.png" alt="External User Accessing DMZ-WEB-01 via Static NAT 203.0.113.10" width="720">
+</p>
+
+#### Proof of Port Forwarding / DNAT (`DMZ-APP-01` via `203.0.113.2:8080`)
+<p align="center">
+  <img src="Screenshots/EXTERNAL-USER-FORWARDING-DMZ.png" alt="External User Accessing DMZ-APP-01 via Port Forwarding 203.0.113.2:8080" width="750">
+</p>
 
 ### Test 3: Inspecting `show ip nat translations` on `RTR-EDGE`
 Running `show ip nat translations` and `show ip nat statistics` on `RTR-EDGE` produced the following live translation table:
